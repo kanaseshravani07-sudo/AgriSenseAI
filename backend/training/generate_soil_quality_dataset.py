@@ -24,7 +24,7 @@ organic_carbon_score = np.clip(organic_carbon * 30,0,100)
 ec_score = np.clip(100 - electrical_conductivity * 12,0,100)
 temperature_score = np.clip(100 - abs(temperature - 25) * 5,0,100)
 humidity_score = np.clip(100 - abs(humidity - 60) * 1.2,0,100)
-rainfall_score = np.clip(100 - abs(rainfall - 1200) / 20,0100)
+rainfall_score = np.clip(100 - abs(rainfall - 1200) / 20, 0, 100)
 
 soil_quality = (
     nitrogen_score * 0.15 +

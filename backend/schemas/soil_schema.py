@@ -1,22 +1,29 @@
-from pydantic import BaseModel, Field
-class SoilInput(BaseModel):
-    nitrogen: float = Field(...,ge=0,le=200,description="Nitrogen level (0-200)")
-    phosphorus: float = Field(...,ge=0,le=100,description="Phosphorus level (0-100)")
-    potassium: float = Field(...,ge=0,le=200,description="Potassium level (0-200)")
-    temperature: float = Field(...,ge=10,le=45,description="Temperature in Celsius")
-    humidity: float = Field(...,ge=0,le=100,description="Humidity percentage")
-    ph_value: float = Field(...,ge=0,le=14,description="Soil pH value")
-    rainfall: float = Field(...,ge=0,le=3000,description="Rainfall in mm")
-    crop: str = Field(...,min_length=1,description="Crop name, e.g. Wheat, Rice, Maize")
+from pydantic import BaseModel, ConfigDict, Field
 
-class SoilQualityInput(BaseModel):
-    nitrogen: float = Field(...,ge=0,le=200,description="Nitrogen level")
-    phosphorus: float = Field(...,ge=0,le=100,description="Phosphorus level")
-    potassium: float = Field(...,ge=0,le=200,description="Potassium level")
-    ph_value: float = Field(...,ge=0,le=14,description="Soil pH value")
-    soil_moisture: float = Field(...,ge=0,le=100,description="Soil moisture percentage")
-    organic_carbon: float = Field(...,ge=0,description="Organic carbon content")
-    electrical_conductivity: float = Field(...,ge=0,description="Electrical conductivity")
-    temperature: float = Field(...,ge=10,le=45,description="Temperature in Celsius")
-    humidity: float = Field(...,ge=0,le=100,description="Humidity percentage")
-    rainfall: float = Field(...,ge=0,le=3000,description="Rainfall in mm")
+
+class SoilBaseModel(BaseModel):
+    model_config = ConfigDict(str_strip_whitespace=True)
+
+
+class SoilInput(SoilBaseModel):
+    nitrogen: float = Field(..., ge=0, le=200, allow_inf_nan=False)
+    phosphorus: float = Field(..., ge=0, le=100, allow_inf_nan=False)
+    potassium: float = Field(..., ge=0, le=200, allow_inf_nan=False)
+    temperature: float = Field(..., ge=10, le=45, allow_inf_nan=False)
+    humidity: float = Field(..., ge=0, le=100, allow_inf_nan=False)
+    ph_value: float = Field(..., ge=0, le=14, allow_inf_nan=False)
+    rainfall: float = Field(..., ge=0, le=3000, allow_inf_nan=False)
+    crop: str = Field(..., min_length=1)
+
+
+class SoilQualityInput(SoilBaseModel):
+    nitrogen: float = Field(..., ge=0, le=200, allow_inf_nan=False)
+    phosphorus: float = Field(..., ge=0, le=100, allow_inf_nan=False)
+    potassium: float = Field(..., ge=0, le=200, allow_inf_nan=False)
+    ph_value: float = Field(..., ge=0, le=14, allow_inf_nan=False)
+    soil_moisture: float = Field(..., ge=0, le=100, allow_inf_nan=False)
+    organic_carbon: float = Field(..., ge=0, le=20, allow_inf_nan=False)
+    electrical_conductivity: float = Field(..., ge=0, le=20, allow_inf_nan=False)
+    temperature: float = Field(..., ge=10, le=45, allow_inf_nan=False)
+    humidity: float = Field(..., ge=0, le=100, allow_inf_nan=False)
+    rainfall: float = Field(..., ge=0, le=3000, allow_inf_nan=False)
