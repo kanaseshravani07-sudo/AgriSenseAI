@@ -1,41 +1,162 @@
-<div align="center">
+# 🌱 AgriSenseAI — Intelligent Soil Analysis & Crop Recommendation
 
-# 🌱 AgriSense AI
-
-### **Full-Stack Machine Learning Decision Support System for Smart Agriculture**
-
-*Real-time soil classification, quality scoring, and location-aware crop recommendations powered by FastAPI, React 19, and Scikit-learn.*
-
-<p>
-  <img src="https://img.shields.io/badge/Python-3.12-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python" />
-  <img src="https://img.shields.io/badge/FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white" alt="FastAPI" />
-  <img src="https://img.shields.io/badge/React-19-20232A?style=for-the-badge&logo=react&logoColor=61DAFB" alt="React" />
-  <img src="https://img.shields.io/badge/Vite-646CFF?style=for-the-badge&logo=vite&logoColor=white" alt="Vite" />
-  <img src="https://img.shields.io/badge/Scikit--Learn-F7931E?style=for-the-badge&logo=scikitlearn&logoColor=white" alt="Scikit-Learn" />
+<p align="center">
+  <strong>Turning soil data into smarter agricultural decisions using Machine Learning.</strong>
 </p>
 
-<p>
-  <a href="https://github.com/kanaseshravani07-sudo/AgriSenseAI"><b>📂 Repository</b></a> •
-  <a href="#-api-reference"><b>🔌 API Docs</b></a> •
-  <a href="#-quick-start"><b>🚀 Quick Start</b></a>
+<p align="center">
+  <a href="https://agri-sense-ai-lemon.vercel.app/"><strong>🚀 Live Demo</strong></a> •
+  <a href="https://agrisenseai-4css.onrender.com/docs"><strong>📡 API Documentation</strong></a> •
+  <a href="https://github.com/kanaseshravani07-sudo/AgriSenseAI"><strong>💻 Source Code</strong></a>
 </p>
 
-</div>
+<p align="center">
+  <img src="https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black" />
+  <img src="https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white" />
+  <img src="https://img.shields.io/badge/FastAPI-Backend-009688?logo=fastapi&logoColor=white" />
+  <img src="https://img.shields.io/badge/Scikit--learn-ML-F7931E?logo=scikitlearn&logoColor=white" />
+  <img src="https://img.shields.io/badge/Vite-Frontend-646CFF?logo=vite&logoColor=white" />
+  <img src="https://img.shields.io/badge/Deployment-Vercel%20%7C%20Render-black" />
+</p>
 
----
+## 📌 Overview
 
-## 🎯 Overview
+**AgriSenseAI** is a full-stack Machine Learning application that analyzes soil characteristics and generates data-driven crop recommendations.
 
-**AgriSense AI** is an end-to-end agricultural intelligence platform that translates raw soil and environmental parameters into actionable farming insights via a decoupled REST API and modern React interface.
+It combines trained ML models, REST APIs, and an interactive React interface to help users understand soil conditions and explore suitable crops based on agricultural parameters and location.
 
-- **🌱 Soil Type Classification:** Identifies soil profiles across **6 distinct categories**.
-- **📊 Soil Quality Scoring:** Estimates soil health on a continuous **0–100 index**.
-- **🌾 Smart Crop Recommendation:** Ranks the **top 5 suitable crops** based on input parameters.
-- **📍 Location-Aware Intelligence:** Integrates regional/state-level context to refine predictions.
+## ✨ Key Features
 
----
+- **Soil Type Classification:** Predicts soil type across six categories.
+- **Soil Quality Analysis:** Estimates soil quality on a 0–100 scale.
+- **Crop Recommendation:** Generates the top 5 suitable crop recommendations.
+- **Location-Aware Predictions:** Incorporates geographical context into crop recommendations.
+- **REST API Integration:** Connects ML inference services with the frontend through FastAPI.
+- **Interactive Dashboard:** Presents prediction results in an accessible interface.
 
-## 🏗️ System Architecture
+## 🛠️ Tech Stack
+
+| Layer | Technologies |
+|---|---|
+| Frontend | React.js 19, Vite, CSS |
+| Backend | Python, FastAPI, Pydantic |
+| Machine Learning | Scikit-learn, Random Forest, Gradient Boosting |
+| Data Processing | Pandas, NumPy |
+| Model Serialization | Joblib |
+| Deployment | Vercel, Render |
+| Version Control | Git, GitHub |
+
+## 🧠 Machine Learning & API
+
+The application integrates four trained ML models for soil analysis and crop recommendation.
+
+| Endpoint | Method | Function |
+|---|---|---|
+| `/predict/soil-type` | POST | Soil type classification |
+| `/predict/soil-quality` | POST | Soil quality estimation |
+| `/predict/general` | POST | General crop recommendation |
+| `/predict/location-aware` | POST | Location-aware crop recommendation |
+| `/health` | GET | Backend health check |
+
+Interactive API testing is available through [FastAPI Swagger UI](https://agrisenseai-4css.onrender.com/docs).
+
+## 🏗️ Architecture
 
 ```text
-React 19 (Vite) ──► FastAPI + Pydantic ──► ML Inference Layer (Joblib) ──► JSON Response
+              React + Vite
+                   |
+                   | HTTP / JSON
+                   ▼
+              FastAPI Backend
+                   |
+          ┌────────┴────────┐
+          ▼                 ▼
+      Soil Services     Crop Services
+          |                 |
+          ▼                 ▼
+      Soil ML Models    Crop ML Models
+          |                 |
+          └────────┬────────┘
+                   ▼
+            Prediction Results
+                   |
+                   ▼
+              React UI
+```
+
+## 🚀 Run Locally
+
+### Prerequisites
+- Python 3.12+
+- Node.js and npm
+- Git
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/kanaseshravani07-sudo/AgriSenseAI.git
+cd AgriSenseAI
+```
+
+### 2. Setup the backend
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+cd backend
+uvicorn main:app --reload --port 8000
+```
+
+Backend: `http://127.0.0.1:8000`
+
+API Docs: `http://127.0.0.1:8000/docs`
+
+### 3. Setup the frontend
+
+Open another terminal:
+
+```bash
+cd frontend
+npm install
+```
+
+Create a `.env` file inside `frontend/`:
+
+```env
+VITE_API_URL=http://127.0.0.1:8000
+```
+
+Start the frontend:
+
+```bash
+npm run dev
+```
+
+Frontend: `http://localhost:5173`
+
+## ☁️ Live Deployment
+
+| Component | Platform | Link |
+|---|---|---|
+| Frontend | Vercel | [AgriSenseAI](https://agri-sense-ai-lemon.vercel.app/) |
+| Backend | Render | [API Service](https://agrisenseai-4css.onrender.com) |
+| API Docs | FastAPI | [Swagger UI](https://agrisenseai-4css.onrender.com/docs) |
+
+## ⚠️ Model Disclaimer
+
+Predictions are ML-generated estimates intended for informational and decision-support purposes. Soil quality scores are not substitutes for laboratory soil testing or professional agronomic advice.
+
+## 👩‍💻 Developer
+
+**Shravani Kanase**  
+B.Tech Computer Technology | Software Engineering & Machine Learning
+
+[![GitHub](https://img.shields.io/badge/GitHub-Profile-181717?logo=github)](https://github.com/kanaseshravani07-sudo)
+
+---
+
+<p align="center">
+  <strong>Built with Python, Machine Learning & React.</strong><br/>
+  <sub>AgriSenseAI — Making agricultural insights more accessible through technology.</sub>
+</p>
