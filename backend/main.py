@@ -10,7 +10,7 @@ from api.crop import router as crop_router
 def get_allowed_origins():
     configured_origins = os.getenv(
         "FRONTEND_URL",
-        "http://localhost:5173,http://127.0.0.1:5173"
+        "http://localhost:5173,http://127.0.0.1:5173,http://localhost:4173,http://127.0.0.1:4173"
     )
 
     return [
@@ -21,7 +21,7 @@ def get_allowed_origins():
 
 
 app = FastAPI(
-    title="AgriShare AI API",
+    title="AgriSenseAI API",
     description="Soil Type Prediction and Crop Recommendation API",
     version="2.0.0"
 )
@@ -50,7 +50,7 @@ app.include_router(
 @app.get("/")
 def home():
     return {
-        "message": "AgriShare AI API is running!",
+        "message": "AgriSenseAI API is running!",
         "services": {
             "soil_prediction": "/predict/soil-type",
             "soil_quality": "/predict/soil-quality",
@@ -66,5 +66,5 @@ def home():
 def health():
     return {
         "status": "healthy",
-        "message": "AgriShare AI API is running"
+        "message": "AgriSenseAI API is running"
     }

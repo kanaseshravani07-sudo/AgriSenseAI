@@ -1,11 +1,32 @@
-function SoilResults({results,soilQualityScore,onSelect,}) {
 
+function SoilResults({ results, soilQualityScore, onSelect }) {
   const getQualityLabel = (score) => {
-    if (score >= 8) return "Excellent";
-    if (score >= 6) return "Good";
-    if (score >= 4) return "Moderate";
+    if (score >= 80) return "Excellent";
+    if (score >= 60) return "Good";
+    if (score >= 40) return "Moderate";
     return "Poor";
   };
+
+  const validResults = Array.isArray(results)
+    ? results.filter(
+        (soil) =>
+          soil &&
+          typeof soil.name === "string" &&
+          soil.name.trim() !== "" &&
+          Number.isFinite(Number(soil.confidence)) &&
+          Number(soil.confidence) >= 0 &&
+          Number(soil.confidence) <= 100
+      )
+    : [];
+
+  const score = Number(soilQualityScore);
+  const hasValidScore =
+    soilQualityScore !== undefined &&
+    soilQualityScore !== null &&
+    soilQualityScore !== "" &&
+    Number.isFinite(score) &&
+    score >= 0 &&
+    score <= 100;
 
   return (
     <>
@@ -56,7 +77,8 @@ function SoilResults({results,soilQualityScore,onSelect,}) {
           padding: 35px;
           cursor: pointer;
           border: 1px solid #ded1bf;
-          transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .5s,border-color .5s;}
+          transition: transform .5s cubic-bezier(.2,.8,.2,1), box-shadow .5s, border-color .5s;
+        }
         .soil-card:hover {
           transform: scale(1.04) translateY(-8px);
           box-shadow: 0 30px 60px rgba(65,45,30,.18);
@@ -158,6 +180,14 @@ function SoilResults({results,soilQualityScore,onSelect,}) {
           font-weight: 700;
           color: white;
         }
+        .empty-results {
+          background: #fffaf2;
+          border: 1px solid #ded1bf;
+          border-radius: 20px;
+          padding: 35px;
+          color: #7b6b59;
+          text-align: center;
+        }
         @media(max-width: 700px) {
           .soil-results {
             padding: 70px 15px;
@@ -178,6 +208,7 @@ function SoilResults({results,soilQualityScore,onSelect,}) {
           }
           .quality-score {
             width: 100%;
+            box-sizing: border-box;
           }
         }
       `}</style>
@@ -192,57 +223,66 @@ function SoilResults({results,soilQualityScore,onSelect,}) {
               the machine learning model.
             </p>
           </div>
+
           <h2 className="section-heading">
             TOP SOIL TYPE PREDICTIONS
           </h2>
-          <div className="soil-grid">
-            {results?.map((soil, index) => (
-              <div key={`${soil.name}-${index}`} className={`soil-card ${ index === 0 ? "primary" : ""}`} onClick={() => onSelect(soil)}>
-                <div className="rank">
-                  #{index + 1} PREDICTION
-                </div>
-                <h2 className="soil-name">
-                  {soil.name}
-                </h2>
-                <div className="confidence-section">
-                  <span>
-                    SOIL TYPE CONFIDENCE
-                  </span>
-                  <div className="confidence">
-                    {Number(soil.confidence).toFixed(2)}%
+
+          {validResults.length > 0 ? (
+            <div className="soil-grid">
+              {validResults.map((soil, index) => (
+                <div
+                  key={`${soil.name}-${index}`}
+                  className={`soil-card ${index === 0 ? "primary" : ""}`}
+                  onClick={() => onSelect(soil)}
+                >
+                  <div className="rank">
+                    #{index + 1} PREDICTION
+                  </div>
+                  <h2 className="soil-name">{soil.name}</h2>
+                  <div className="confidence-section">
+                    <span>SOIL TYPE CONFIDENCE</span>
+                    <div className="confidence">
+                      {Number(soil.confidence).toFixed(2)}%
+                    </div>
+                  </div>
+                  <div className="explore">
+                    EXPLORE THIS SOIL →
                   </div>
                 </div>
-                <div className="explore">
-                  EXPLORE THIS SOIL →
-                </div>
-              </div>
-            ))}
-          </div>
+              ))}
+            </div>
+          ) : (
+            <div className="empty-results">
+              No valid soil type predictions are available.
+              Please try the analysis again.
+            </div>
+          )}
 
-          {soilQualityScore !== undefined && (
+          {hasValidScore && (
             <div className="quality-analysis">
               <div className="quality-info">
                 <span className="quality-eyebrow">
                   SOIL FERTILITY ANALYSIS
                 </span>
-                <h2>
-                  Overall Soil Quality
-                </h2>
+                <h2>Overall Soil Quality</h2>
                 <p>
-                  This score is calculated independently from
-                  soil type prediction using nutrient, moisture,
-                  organic carbon, conductivity and environmental data.
+                  This is a model-estimated score based on
+                  nutrient, moisture, organic carbon,
+                  conductivity and environmental data.
+                </p>
+                <p>
+                  The score is on a scale of 0–100 and is
+                  based on the model's training dataset.
                 </p>
               </div>
               <div className="quality-score">
                 <span className="quality-score-title">
                   QUALITY SCORE
                 </span>
-                <strong>
-                  {Number(soilQualityScore).toFixed(2)}
-                </strong>
+                <strong>{score.toFixed(2)}</strong>
                 <div className="quality-label">
-                  {getQualityLabel(Number(soilQualityScore))}
+                  {getQualityLabel(score)}
                 </div>
               </div>
             </div>
